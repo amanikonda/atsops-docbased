@@ -116,7 +116,7 @@ if (navBrand) {
   logoLink.setAttribute('aria-label', 'ATSOPS Home');
 
   const logo = document.createElement('img');
-  logo.src = '/icons/atsops-logo.png';
+  logo.src = '/icons/atsops-logo-dark.png';
   logo.alt = 'ATSOPS';
   logo.width = 180;
   logo.height = 60;

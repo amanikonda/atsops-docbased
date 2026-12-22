@@ -145,9 +145,9 @@ header .nav-brand {
 header nav .nav-brand img {
   display: block;
   width: 180px;
-  max-width: 100%;
   height: auto;
   object-fit: contain;
+  filter: none;
 }
 
 /* sections */
@@ -273,3 +273,90 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 header nav .nav-tools {
   grid-area: tools;
 }
+
+/* ATSOPS premium header */
+
+header .nav-wrapper {
+  background: #080e17;
+  color: #fff;
+}
+
+header nav {
+  max-width: 1440px;
+  min-height: 88px;
+}
+
+header nav .nav-brand {
+  flex-basis: 180px;
+}
+
+header nav .nav-brand img {
+  width: 180px;
+  height: auto;
+}
+
+header nav .nav-sections ul > li > a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+header nav .nav-sections ul > li > a:hover {
+  color: #4ee0d5;
+}
+
+/* Contact Us CTA */
+
+@media (width >= 900px) {
+  header nav .nav-sections
+    .default-content-wrapper > ul > li:last-child > a {
+    border: 2px solid #4ee0d5;
+    border-radius: 14px;
+    padding: 12px 18px;
+  }
+}
+
+/* Mobile hamburger */
+
+header nav .nav-hamburger button {
+  background: transparent;
+  color: #fff;
+}
+
+/* ATSOPS - Right-aligned desktop navigation */
+
+@media (width >= 900px) {
+  header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    max-width: 1600px;
+    padding: 0 40px;
+  }
+
+  /* Keep logo on the left */
+  header nav .nav-brand {
+    flex: 0 0 auto;
+    margin-right: auto;
+  }
+
+  /* Push navigation links to the right */
+  header nav .nav-sections {
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+
+  header nav .nav-sections ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  /* Keep Contact Us aligned with other links */
+  header nav .nav-sections ul > li {
+    flex-shrink: 0;
+  }
+}
+
