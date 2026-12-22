@@ -108,12 +108,22 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
-  }
+const navBrand = nav.querySelector('.nav-brand');
+
+if (navBrand) {
+  const logoLink = document.createElement('a');
+  logoLink.href = '/';
+  logoLink.setAttribute('aria-label', 'ATSOPS Home');
+
+  const logo = document.createElement('img');
+  logo.src = '/icons/atsops-logo.png';
+  logo.alt = 'ATSOPS';
+  logo.width = 180;
+  logo.height = 60;
+
+  logoLink.append(logo);
+  navBrand.replaceChildren(logoLink);
+}
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
