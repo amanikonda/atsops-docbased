@@ -1,0 +1,252 @@
+/* ==========================================
+   ATSOPS TEASER BLOCK
+   ========================================== */
+
+/* Full section */
+
+main .teaser-container {
+  background: #f5f8fc;
+  padding: 64px 24px;
+}
+
+main .teaser-container .teaser-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   TEASER CARD
+   ========================================== */
+
+main .teaser {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 8%);
+}
+
+/* Remove default list styling */
+
+main .teaser ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Two-column layout */
+
+main .teaser ul > li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================
+   IMAGE
+   ========================================== */
+
+main .teaser .cards-card-image {
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+main .teaser .cards-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+main .teaser .cards-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================
+   CONTENT
+   ========================================== */
+
+main .teaser .cards-card-body {
+  padding: 48px 56px 48px 0;
+}
+
+/* Heading */
+
+main .teaser .cards-card-body strong {
+  display: block;
+  color: #102a43;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+/* Description */
+
+main .teaser .cards-card-body p {
+  color: #43566b;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+/* ==========================================
+   CTA BUTTON
+   ========================================== */
+
+main .teaser .button-wrapper {
+  margin-top: 28px;
+}
+
+main .teaser a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #102a43;
+  color: #fff;
+
+  border: 2px solid #102a43;
+  border-radius: 12px;
+
+  padding: 14px 24px;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+main .teaser a.button:hover {
+  background: #1473e6;
+  border-color: #1473e6;
+  color: #fff;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (width < 900px) {
+  main .teaser-container {
+    padding: 40px 16px;
+  }
+
+  main .teaser ul > li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  main .teaser .cards-card-image {
+    min-height: 280px;
+    height: 320px;
+  }
+
+  main .teaser .cards-card-body {
+    padding: 32px 24px;
+  }
+
+  main .teaser .cards-card-body strong {
+    font-size: 30px;
+  }
+
+  main .teaser .cards-card-body p {
+    font-size: 16px;
+  }
+}
+/* ==========================================
+   ATSOPS TEASER - COMPACT DESIGN
+   ========================================== */
+
+/* Reduce section spacing */
+main .teaser-container {
+  padding: 40px 24px;
+}
+
+/* Reduce overall teaser width */
+main .teaser-container .teaser-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Reduce card size */
+main .teaser ul > li {
+  grid-template-columns: 42% 1fr;
+  gap: 32px;
+}
+
+/* Reduce image height */
+main .teaser .cards-card-image {
+  height: 300px;
+  min-height: 0;
+}
+
+main .teaser .cards-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Reduce content padding */
+main .teaser .cards-card-body {
+  padding: 24px 32px 24px 0;
+}
+
+/* Smaller heading */
+main .teaser .cards-card-body h2,
+main .teaser .cards-card-body strong {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+/* Smaller description */
+main .teaser .cards-card-body p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Compact CTA */
+main .teaser a.button {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (width < 900px) {
+  main .teaser-container {
+    padding: 32px 16px;
+  }
+
+  main .teaser ul > li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  main .teaser .cards-card-image {
+    height: 240px;
+  }
+
+  main .teaser .cards-card-body {
+    padding: 24px;
+  }
+
+  main .teaser .cards-card-body h2,
+  main .teaser .cards-card-body strong {
+    font-size: 24px;
+  }
+}
