@@ -50,23 +50,29 @@ async function loadFonts() {
 }
 
 /**
- * Turns `/widgets/...` links into widget blocks.
- * @param {Element} main The container element
+ * Converts widget links into EDS blocks.
+ * @param {Element} main Main content element
  */
 function buildWidgetAutoBlocks(main) {
   const widgetLinks = [...main.querySelectorAll('a[href*="/widgets/"]')];
+
   widgetLinks.forEach((link) => {
     if (link.closest('.widget')) return;
+
     const newLink = link.cloneNode(true);
-    const widgetBlock = buildBlock('widget', { elems: [newLink] });
-    const p = link.closest('p');
+
+    // Create the widget block using standard EDS structure
+    const widgetBlock = buildBlock('widget', [[newLink]]);
+
+    const paragraph = link.closest('p');
+
     if (
-      p
-      && p.querySelectorAll('a').length === 1
-      && p.querySelector('a') === link
-      && p.textContent.trim() === link.textContent.trim()
+      paragraph
+      && paragraph.querySelectorAll('a').length === 1
+      && paragraph.querySelector('a') === link
+      && paragraph.textContent.trim() === link.textContent.trim()
     ) {
-      p.replaceWith(widgetBlock);
+      paragraph.replaceWith(widgetBlock);
     } else {
       link.replaceWith(widgetBlock);
     }

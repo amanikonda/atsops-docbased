@@ -1,0 +1,110 @@
+/* ATSOPS Contact Widget */
+
+.atsops-contact {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 48px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 8%);
+}
+
+.contact-intro {
+  margin-bottom: 36px;
+}
+
+.contact-eyebrow {
+  color: #00a6a6;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-intro h2 {
+  color: #102a43;
+  font-size: 36px;
+  line-height: 1.2;
+  margin: 12px 0 16px;
+}
+
+.contact-intro p {
+  color: #526477;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  color: #102a43;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd6e0;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #102a43;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: 2px solid #1473e6;
+  outline-offset: 2px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.contact-submit {
+  margin-top: 28px;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 10px;
+  background: #102a43;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-submit:hover {
+  background: #1473e6;
+}
+
+.form-message {
+  margin-top: 16px;
+  color: #102a43;
+}
+
+@media (width < 700px) {
+  .atsops-contact {
+    margin: 24px 16px;
+    padding: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-intro h2 {
+    font-size: 28px;
+  }
+}

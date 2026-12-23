@@ -53,27 +53,38 @@ function applyWidgetShell(widget, source, widgetName, searchParams) {
 
 /**
  * Loads and decorates a widget block.
+ * Supports widgets that generate their HTML through JavaScript.
  * @param {Element} widget The widget block element
  */
 export default async function decorate(widget) {
   const source = widget.querySelector('a[href]');
+  if (!source) return;
+
   const { pathname, searchParams } = new URL(source.href);
   const { widgetPath, widgetName } = parseWidgetHref(pathname);
 
   try {
     applyWidgetShell(widget, source, widgetName, searchParams);
 
-    const resp = await fetch(widgetUrl(widgetPath, widgetName, 'html'));
-    widget.innerHTML = await resp.text();
+    // Support folder-based widgets:
+    // /widgets/contact-us/contact-us.js
+    // /widgets/contact-us/contact-us.css
+    const widgetBase = `${window.hlx.codeBasePath}/widgets/${widgetName}`;
 
-    const cssLoaded = loadCSS(widgetUrl(widgetPath, widgetName, 'css'));
-    const decorationComplete = (async () => {
-      const mod = await import(widgetUrl(widgetPath, widgetName, 'js'));
-      if (mod.default) await mod.default(widget);
-    })();
-    await Promise.all([cssLoaded, decorationComplete]);
+    // Load CSS
+    const cssLoaded = loadCSS(`${widgetBase}/${widgetName}.css`);
+
+    // Load widget JavaScript
+    const mod = await import(`${widgetBase}/${widgetName}.js`);
+
+    // Let the widget generate its own HTML
+    if (mod.default) {
+      await mod.default(widget);
+    }
+
+    await cssLoaded;
   } catch (error) {
     // eslint-disable-next-line no-console
-    console.error(`failed to load widget ${widgetPath}/${widgetName}`, error);
+    console.error(`Failed to load ATSOPS widget: ${widgetName}`, error);
   }
 }
